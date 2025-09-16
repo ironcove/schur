@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schurz Communication - Identity Consolidation Project</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: sans-serif;
+            background: #f5f5f5;
+            overflow: hidden;
+        }
+        
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background: white;
+        }
+        
+        .slide {
+            width: 100%;
+            height: 100%;
+            padding: 60px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            background: white;
+        }
+        
+        .slide.active {
+            display: flex;
+        }
+        
+        .slide-header {
+            background: #0074d4;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            margin: -60px -60px 40px -60px;
+            position: relative;
+        }
+        
+        .slide-title {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .slide-subtitle {
+            font-size: 1.5em;
+            opacity: 0.9;
+        }
+        
+        .slide h1 {
+            font-size: 3.5em;
+            color: #0074d4;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .slide h2 {
+            font-size: 2.5em;
+            color: #0a165e;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .slide h3 {
+            font-size: 2em;
+            color: #0074d4;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .three-column {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .four-column {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        .stat-box {
+            background: #f8f9fa;
+            border: 3px solid #000;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: #0a165e;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.2em;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .objective-card {
+            background: #f8f9fa;
+            border: 3px solid #000;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .objective-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .objective-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #0a165e;
+            margin-bottom: 10px;
+        }
+        
+        .objective-text {
+            color: #555;
+            font-size: 1em;
+            line-height: 1.4;
+        }
+        
+        .timeline-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .timeline-phase {
+            background: #f8f9fa;
+            border: 3px solid #000;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .phase-number {
+            background: #0074d4;
+            color: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0 auto 15px;
+        }
+        
+        .phase-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #0a165e;
+            margin-bottom: 10px;
+        }
+        
+        .phase-weeks {
+            background: #0074d4;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .budget-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 3px solid #000;
+            border-radius: 15px;
+            overflow: hidden;
+            font-size: 1.1em;
+        }
+        
+        .budget-table th {
+            background: #0074d4;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        .budget-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .budget-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .budget-subtotal {
+            font-weight: bold;
+            background: #e3f2fd !important;
+        }
+        
+        .budget-total {
+            font-weight: bold;
+            background: #0074d4 !important;
+            color: white;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .team-card {
+            background: #f8f9fa;
+            border: 3px solid #000;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .team-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+        
+        .team-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #0a165e;
+            margin-bottom: 15px;
+        }
+        
+        .team-description {
+            color: #555;
+            font-size: 1em;
+            line-height: 1.4;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .metric-card {
+            background: linear-gradient(180deg,rgba(0, 116, 212, 1) 0%, rgba(54, 27, 27, 1) 100%);
+            border: 3px solid #000;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            color: white;
+        }
+        
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+        
+        .metric-label {
+            font-size: 1.1em;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            background: #0074d4;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: #0a165e;
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .slide-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 116, 212, 0.9);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            z-index: 1000;
+        }
+        
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 116, 212, 0.9);
+            color: white;
+            padding: 10px 20px;
+            font-size: 0.9em;
+            z-index: 999;
+        }
+        
+        .footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .bullet-points {
+            font-size: 1.3em;
+            line-height: 1.8;
+        }
+        
+        .bullet-points li {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .highlight {
+            color: #0074d4;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px 20px;
+            }
+            
+            .slide-title {
+                font-size: 2em;
+            }
+            
+            .slide h1 {
+                font-size: 2.5em;
+            }
+            
+            .slide h2 {
+                font-size: 2em;
+            }
+            
+            .two-column, .three-column, .four-column {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-counter">
+            <span id="slideNumber">1</span> / <span id="totalSlides">14</span>
+        </div>
+        
+        <div class="footer">
+            Prepared by <a href="https://ironcovesolutions.com" target="_blank">Iron Cove Solutions</a> | Patrick Monahan, CEO | <a href="mailto:patrick@ironcovesolutions.com">patrick@ironcovesolutions.com</a>
+        </div>
+        
+        <!-- Slide 1: Title Slide -->
+        <div class="slide active">
+            <div class="slide-header">
+                <div class="slide-title">Schurz Communication</div>
+                <div class="slide-subtitle">Identity & Access Management Consolidation Project</div>
+            </div>
+            <div class="slide-content">
+                <div style="text-align: center; font-size: 2em; color: #555; margin-top: 50px;">
+                    <p><strong>Broadband Telecommunications Provider</strong></p>
+                    <p>Massachusetts</p>
+                    <p style="margin-top: 30px; font-size: 1.2em;">Unifying Six Independent Companies into One Secure Identity Platform</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 2: Current State -->
+        <div class="slide">
+            <h1>Current State Overview</h1>
+            <div class="slide-content">
+                <div class="four-column">
+                    <div class="stat-box">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label">Independent Companies</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">50</div>
+                        <div class="stat-label">Elevated Access Engineers</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Centralized Identity in Place</div>
+                    </div>
+                </div>
+                <div style="margin-top: 30px; font-size: 0.9em; color: #666; font-style: italic;">
+                    *End user training can be delivered through comprehensive runbooks and self-service guides instead of formal training sessions, reducing overall training costs while maintaining effectiveness
+                </div>
+                <div style="margin-top: 40px;">
+                    <h3>Key Challenges</h3>
+                    <ul class="bullet-points">
+                        <li>No centralized user account creation process</li>
+                        <li>Elevated access engineers have <span class="highlight">excessive data center access</span> without proper security groups</li>
+                        <li>Inconsistent authentication mechanisms across companies</li>
+                        <li>Manual provisioning processes causing delays and errors</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 3: Project Objectives Part 1 -->
+        <div class="slide">
+            <h1>Project Objectives</h1>
+            <div class="slide-content">
+                <div class="three-column">
+                    <div class="objective-card">
+                        <div class="objective-icon">🏢</div>
+                        <div class="objective-title">Consolidate Six Companies</div>
+                        <div class="objective-text">Unify six independent companies into one integrated identity management system</div>
+                    </div>
+                    <div class="objective-card">
+                        <div class="objective-icon">⚡</div>
+                        <div class="objective-title">Centralized User Provisioning</div>
+                        <div class="objective-text">Implement automated user lifecycle management with UKG as authoritative source</div>
+                    </div>
+                    <div class="objective-card">
+                        <div class="objective-icon">🔧</div>
+                        <div class="objective-title">Self-Service Capabilities</div>
+                        <div class="objective-text">Establish self-service password reset and access requests to reduce IT overhead</div>
+                    </div>
+                </div>
+                <div class="three-column" style="margin-top: 20px;">
+                    <div class="objective-card">
+                        <div class="objective-icon">🛡️</div>
+                        <div class="objective-title">Multi-Factor Authentication</div>
+                        <div class="objective-text">Deploy comprehensive MFA across all systems and applications</div>
+                    </div>
+                    <div class="objective-card">
+                        <div class="objective-icon">🔐</div>
+                        <div class="objective-title">Proper Access Controls</div>
+                        <div class="objective-text">Create security group controls for engineer access with least-privilege principles</div>
+                    </div>
+                    <div class="objective-card">
+                        <div class="objective-icon">📋</div>
+                        <div class="objective-title">Compliance Standards</div>
+                        <div class="objective-text">Ensure adherence to telecommunications industry standards and regulations</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 4: Solution Architecture -->
+        <div class="slide">
+            <h1>Proposed Solution</h1>
+            <div class="slide-content">
+                <div class="two-column">
+                    <div>
+                        <h3>Core Components</h3>
+                        <ul class="bullet-points">
+                            <li><span class="highlight">Application integrations</span> (Office 365, Salesforce, Citrix)</li>
+                            <li><span class="highlight">Azure AD/Entra ID</span> federation</li>
+                            <li><span class="highlight">Okta Identity Cloud</span> as central identity provider</li>
+                            <li><span class="highlight">Okta Workflows</span> for automated provisioning</li>
+                            <li><span class="highlight">UKG</span> as master identity source</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Technical Features</h3>
+                        <ul class="bullet-points">
+                            <li>SAML/OIDC integrations for modern applications</li>
+                            <li>LDAP/RADIUS integration for legacy systems</li>
+                            <li>API-based integrations with business systems</li>
+                            <li>Custom provisioning logic via Okta Workflows</li>
+                            <li>Comprehensive MFA deployment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 5: Implementation Timeline -->
+        <div class="slide">
+            <h1>Implementation Timeline</h1>
+            <div class="slide-content">
+                <div class="timeline-container">
+                    <div class="timeline-phase">
+                        <div class="phase-number">1</div>
+                        <div class="phase-weeks">Phase 1</div>
+                        <div class="phase-title">Foundation & Planning</div>
+                        <div class="objective-text">Architecture design, application inventory, POC environment setup</div>
+                    </div>
+                    <div class="timeline-phase">
+                        <div class="phase-number">2</div>
+                        <div class="phase-weeks">Phase 2</div>
+                        <div class="phase-title">Proof of Concept</div>
+                        <div class="objective-text">Okta tenant configuration, UKG integration, sample applications</div>
+                    </div>
+                    <div class="timeline-phase">
+                        <div class="phase-number">3</div>
+                        <div class="phase-weeks">Phase 3</div>
+                        <div class="phase-title">Core Implementation</div>
+                        <div class="objective-text">Production deployment, all integrations, user migration strategy</div>
+                    </div>
+                    <div class="timeline-phase">
+                        <div class="phase-number">4</div>
+                        <div class="phase-weeks">Phase 4</div>
+                        <div class="phase-title">Rollout & Go-Live</div>
+                        <div class="objective-text">Phased user onboarding, training, monitoring, hypercare support</div>
+                    </div>
+                </div>
+                <div style="margin-top: 40px;">
+                    <h3>Key Milestones</h3>
+                    <ul class="bullet-points">
+                        <li><span class="highlight">Architecture Approval</span> - End of Phase 1</li>
+                        <li><span class="highlight">POC Validation</span> - End of Phase 2</li>
+                        <li><span class="highlight">Production Go-Live</span> - End of Phase 3</li>
+                        <li><span class="highlight">User Migration Complete</span> - End of Phase 4</li>
+                        <li><span class="highlight">Hypercare Transition</span> - Project Closure</li>
+                    </ul>
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <h3>Estimated Project Duration: <span class="highlight">20 Weeks</span> | <span class="highlight">4 Phases</span></h3>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 6: Budget Overview -->
+        <div class="slide">
+            <h1>Budget Overview</h1>
+            <div class="slide-content">
+                <table class="budget-table">
+                    <thead>
+                        <tr>
+                            <th>Cost Category</th>
+                            <th>Description</th>
+                            <th>Year 1 Cost</th>
+                            <th>Annual Recurring</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Senior Engineer/Architect</strong></td>
+                            <td>Retainer of 800 hours @ $245/hr</td>
+                            <td>$196,000</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Project Manager</strong></td>
+                            <td>15 hrs/week × 20 weeks @ $250/hr</td>
+                            <td>$75,000</td>
+                            <td>-</td>
+                        </tr>
+                        <tr class="budget-subtotal">
+                            <td><strong>Professional Services Subtotal</strong></td>
+                            <td></td>
+                            <td><strong>$271,000</strong></td>
+                            <td><strong>-</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Okta Licensing (see detailed pricing below)</strong></td>
+                            <td>500+ user licenses - comprehensive platform</td>
+                            <td>$172,500</td>
+                            <td>$172,500</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Training & Enablement</strong></td>
+                            <td>Administrator/user training</td>
+                            <td>$15,000 - $25,000</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ongoing Support</strong></td>
+                            <td>Annual support contract</td>
+                            <td>$30,000 - $50,000</td>
+                            <td>$30,000 - $50,000</td>
+                        </tr>
+                        <tr class="budget-total">
+                            <td><strong>TOTAL PROJECT INVESTMENT</strong></td>
+                            <td></td>
+                            <td><strong>$488,500 - $518,500</strong></td>
+                            <td><strong>$202,500 - $222,500</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="margin-top: 30px;">
+                    <h3>Detailed Okta Pricing Breakdown</h3>
+                    <table class="budget-table" style="font-size: 0.9em;">
+                        <thead>
+                            <tr>
+                                <th>Product Code</th>
+                                <th>Product Name</th>
+                                <th>Qty</th>
+                                <th>Unit Price</th>
+                                <th>Annual Cost</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>P000020</td>
+                                <td>Adaptive MFA</td>
+                                <td>500</td>
+                                <td>$72.00</td>
+                                <td>$36,000</td>
+                            </tr>
+                            <tr>
+                                <td>P000402</td>
+                                <td>Lifecycle Management</td>
+                                <td>500</td>
+                                <td>$48.00</td>
+                                <td>$24,000</td>
+                            </tr>
+                            <tr>
+                                <td>P000052</td>
+                                <td>Single Sign-On</td>
+                                <td>500</td>
+                                <td>$24.00</td>
+                                <td>$12,000</td>
+                            </tr>
+                            <tr>
+                                <td>P000055</td>
+                                <td>Universal Directory</td>
+                                <td>500</td>
+                                <td>$12.00</td>
+                                <td>$6,000</td>
+                            </tr>
+                            <tr>
+                                <td>P000103</td>
+                                <td>Support - Premier Success Package</td>
+                                <td>1</td>
+                                <td>$40,500.00</td>
+                                <td>$40,500</td>
+                            </tr>
+                            <tr>
+                                <td>P000739</td>
+                                <td>Workflow Unlimited</td>
+                                <td>500</td>
+                                <td>$72.00</td>
+                                <td>$36,000</td>
+                            </tr>
+                            <tr>
+                                <td>P000734</td>
+                                <td>IT Products - Identity Governance</td>
+                                <td>500</td>
+                                <td>$36.00</td>
+                                <td>$18,000</td>
+                            </tr>
+                            <tr class="budget-total">
+                                <td colspan="4"><strong>TOTAL OKTA LICENSING</strong></td>
+                                <td><strong>$172,500</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div style="margin-top: 20px; font-size: 0.9em; color: #666; font-style: italic;">
+                    *Full 20-week commitment required for Project Manager due to sprint methodology<br>
+                    *Retainer model for Senior Engineer/Architect provides flexibility for complex integration requirements and ensures availability for critical project phases<br>
+                    *Retainer keeps the project completed and provides support for the long-term
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 7: Team Structure -->
+        <div class="slide">
+            <h1>Required Team Structure</h1>
+            <div class="slide-content">
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-icon">👨‍💼</div>
+                        <div class="team-title">Solutions Architect</div>
+                        <div class="team-description">Overall technical design and architecture decisions for the identity platform</div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-icon">⚙️</div>
+                        <div class="team-title">Senior Okta Engineer</div>
+                        <div class="team-description">Platform configuration, integration development, and troubleshooting</div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-icon">📊</div>
+                        <div class="team-title">Project Manager</div>
+                        <div class="team-description">Timeline management, coordination, and stakeholder communication</div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-icon">🔧</div>
+                        <div class="team-title">Workflow Specialist</div>
+                        <div class="team-description">Okta Workflows development and automation design</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 8: Success Metrics -->
+        <div class="slide">
+            <h1>Success Metrics & KPIs</h1>
+            <div class="slide-content">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">500+</div>
+                        <div class="metric-label">Users Unified</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">80%</div>
+                        <div class="metric-label">Provisioning Time Reduction</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">100%</div>
+                        <div class="metric-label">MFA Coverage</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">99.9%</div>
+                        <div class="metric-label">System Uptime</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">60%</div>
+                        <div class="metric-label">IT Overhead Reduction</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">85%+</div>
+                        <div class="metric-label">User Satisfaction</div>
+                    </div>
+                </div>
+                <div style="margin-top: 40px;">
+                    <h3>Additional Benefits</h3>
+                    <div class="two-column">
+                        <ul class="bullet-points">
+                            <li><span class="highlight">Improved Security Posture</span> with proper access controls</li>
+                            <li><span class="highlight">Regulatory Compliance</span> for telecommunications standards</li>
+                            <li><span class="highlight">Operational Efficiency</span> through automation</li>
+                        </ul>
+                        <ul class="bullet-points">
+                            <li><span class="highlight">Enhanced User Experience</span> with self-service capabilities</li>
+                            <li><span class="highlight">Mergers and Acquisitions</span> happen quickly with unified identity platform</li>
+                            <li><span class="highlight">Licensing Management</span> optimized across all companies</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 9: Technical Architecture -->
+        <div class="slide">
+            <h1>Technical Architecture Overview</h1>
+            <div class="slide-content">
+                <div class="two-column">
+                    <div>
+                        <h3>Data Flow Architecture</h3>
+                        <ul class="bullet-points">
+                            <li><span class="highlight">UKG (HR System)</span> → Authoritative source</li>
+                            <li><span class="highlight">Okta Universal Directory</span> → Central identity store</li>
+                            <li><span class="highlight">Okta Workflows</span> → Automation engine</li>
+                            <li><span class="highlight">Target Applications</span> → Provisioned users</li>
+                        </ul>
+                        <h3 style="margin-top: 30px;">Security Architecture</h3>
+                        <ul class="bullet-points">
+                            <li>SAML 2.0 and OIDC protocols</li>
+                            <li>API key management and rotation</li>
+                            <li>Network segmentation and firewall rules</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Integration Methods</h3>
+                        <ul class="bullet-points">
+                            <li><span class="highlight">API-based:</span> UKG, Salesforce, Azure AD</li>
+                            <li><span class="highlight">SAML/OIDC:</span> Modern web applications</li>
+                            <li><span class="highlight">LDAP:</span> Legacy applications</li>
+                            <li><span class="highlight">RADIUS:</span> Network infrastructure</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 10: Application Inventory & Integration Plan -->
+        <div class="slide">
+            <h1>Application Integration Strategy</h1>
+            <div class="slide-content">
+                <div class="two-column">
+                    <div>
+                        <h3>Priority 1 Applications</h3>
+                        <ul class="bullet-points">
+                            <li><span class="highlight">Microsoft 365</span> - SAML/OIDC</li>
+                            <li><span class="highlight">Salesforce</span> - SAML integration</li>
+                            <li><span class="highlight">Citrix</span> - LDAP/SAML hybrid</li>
+                            <li><span class="highlight">UKG Workforce</span> - API integration</li>
+                        </ul>
+                        <h3 style="margin-top: 30px;">Priority 2 Applications</h3>
+                        <ul class="bullet-points">
+                            <li><span class="highlight">Network Infrastructure</span> - RADIUS</li>
+                            <li><span class="highlight">Legacy LOB Systems</span> - LDAP</li>
+                            <li><span class="highlight">File Shares</span> - AD integration</li>
+                            <li><span class="highlight">VPN Access</span> - RADIUS/MFA</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Integration Approach</h3>
+                        <div class="timeline-container" style="grid-template-columns: 1fr;">
+                            <div class="timeline-phase">
+                                <div class="phase-number">1</div>
+                                <div class="phase-title">Assessment & Mapping</div>
+                                <div class="objective-text">Catalog all applications, identify integration methods, map user groups</div>
+                            </div>
+                            <div class="timeline-phase">
+                                <div class="phase-number">2</div>
+                                <div class="phase-title">Priority 1 Integration</div>
+                                <div class="objective-text">Core business applications with highest user impact</div>
+                            </div>
+                            <div class="timeline-phase">
+                                <div class="phase-number">3</div>
+                                <div class="phase-title">Priority 2 Integration</div>
+                                <div class="objective-text">Infrastructure and legacy systems integration</div>
+                            </div>
+                            <div class="timeline-phase">
+                                <div class="phase-number">4</div>
+                                <div class="phase-title">Validation & Optimization</div>
+                                <div class="objective-text">Testing, performance tuning, user acceptance</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 12: Change Management & Training -->
+        <div class="slide">
+            <h1>Change Management Strategy</h1>
+            <div class="slide-content">
+                <div class="two-column">
+                    <div>
+                        <h3>User Adoption Plan</h3>
+                        <div class="objective-card" style="margin-bottom: 15px;">
+                            <div class="objective-title">Phase 1: IT Pilot Group</div>
+                            <div class="objective-text">25 IT staff members - validate core functionality and gather feedback</div>
+                        </div>
+                        <div class="objective-card" style="margin-bottom: 15px;">
+                            <div class="objective-title">Phase 2: Executive Team</div>
+                            <div class="objective-text">50 executives and managers - ensure leadership buy-in and support</div>
+                        </div>
+                        <div class="objective-card" style="margin-bottom: 15px;">
+                            <div class="objective-title">Phase 3: Company by Company</div>
+                            <div class="objective-text">Remaining 425 users - rollout by individual company entities</div>
+                        </div>
+                        <div class="objective-card">
+                            <div class="objective-title">Phase 4: Elevated Access Engineers</div>
+                            <div class="objective-text">50 engineers - specialized security group configuration</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Training Curriculum</h3>
+                        <ul class="bullet-points">
+                            <li><span class="highlight">End User Training (2 hours)</span>
+                                <ul style="margin-top: 10px; font-size: 0.9em;">
+                                    <li>New login procedures</li>
+                                    <li>MFA setup and usage</li>
+                                    <li>Self-service password reset</li>
+                                    <li>Access request process</li>
+                                    <li>End user training can be delivered through comprehensive runbooks</li>
+                                    <li>Self-service guides</li>
+                                </ul>
+                            </li>
+                            <li><span class="highlight">Administrator Training (16 hours)</span>
+                                <ul style="margin-top: 10px; font-size: 0.9em;">
+                                    <li>Okta administration console</li>
+                                    <li>User provisioning workflows</li>
+                                    <li>Application integration management</li>
+                                    <li>Reporting and compliance</li>
+                                </ul>
+                            </li>
+                            <li><span class="highlight">Help Desk Training (8 hours)</span>
+                                <ul style="margin-top: 10px; font-size: 0.9em;">
+                                    <li>Common troubleshooting procedures</li>
+                                    <li>User account management</li>
+                                    <li>Escalation procedures</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 13: Compliance & Governance -->
+        <div class="slide">
+            <h1>Compliance & Governance Framework</h1>
+            <div class="slide-content">
+                <div class="two-column">
+                    <div>
+                        <h3>Regulatory Compliance</h3>
+                        <ul class="bullet-points">
+                            <li><span class="highlight">SOX Compliance:</span> Segregation of duties and audit trails</li>
+                            <li><span class="highlight">HIPAA:</span> Data protection and access controls (if applicable)</li>
+                            <li><span class="highlight">Telecom Regulations:</span> Industry-specific access requirements</li>
+                            <li><span class="highlight">Data Residency:</span> US-based data storage and processing</li>
+                        </ul>
+                        <h3 style="margin-top: 30px;">RBAC Model Design</h3>
+                        <ul class="bullet-points">
+                            <li><span class="highlight">Company-based roles:</span> Separate access by business entity</li>
+                            <li><span class="highlight">Functional roles:</span> Job-based access permissions</li>
+                            <li><span class="highlight">Elevated access:</span> Special controls for engineer roles</li>
+                            <li><span class="highlight">Temporary access:</span> Project-based and time-limited permissions</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Audit & Reporting Capabilities</h3>
+                        <ul class="bullet-points">
+                            <li><span class="highlight">Real-time monitoring:</span> Login attempts, access changes, policy violations</li>
+                            <li><span class="highlight">Compliance reports:</span> Access reviews, user activity, privilege escalation</li>
+                            <li><span class="highlight">Automated alerts:</span> Suspicious activity and policy violations</li>
+                            <li><span class="highlight">Data retention:</span> 7-year audit trail retention policy</li>
+                        </ul>
+                        <h3 style="margin-top: 30px;">Governance Structure</h3>
+                        <div class="objective-card">
+                            <div class="objective-title">Identity Governance Committee</div>
+                            <div class="objective-text">Monthly reviews of access policies, quarterly access certifications, annual security assessments</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 14: ROI Analysis & Business Case -->
+        <div class="slide">
+            <h1>Return on Investment Analysis</h1>
+            <div class="slide-content">
+                <div class="two-column">
+                    <div>
+                        <h3>Current State Costs (Annual)</h3>
+                        <div class="stat-box" style="margin-bottom: 15px;">
+                            <div class="stat-number">$420K</div>
+                            <div class="stat-label">Manual IT Administration</div>
+                        </div>
+                        <div class="stat-box" style="margin-bottom: 15px;">
+                            <div class="stat-number">$180K</div>
+                            <div class="stat-label">Help Desk Password Resets</div>
+                        </div>
+                        <div class="stat-box" style="margin-bottom: 15px;">
+                            <div class="stat-number">$95K</div>
+                            <div class="stat-label">Security Incidents</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">$695K</div>
+                            <div class="stat-label">Total Annual Cost</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Projected Savings (Annual)</h3>
+                        <div class="metric-card" style="margin-bottom: 15px;">
+                            <div class="metric-value">$252K</div>
+                            <div class="metric-label">60% Reduction in IT Admin Costs</div>
+                        </div>
+                        <div class="metric-card" style="margin-bottom: 15px;">
+                            <div class="metric-value">$144K</div>
+                            <div class="metric-label">80% Reduction in Help Desk Costs</div>
+                        </div>
+                        <div class="metric-card" style="margin-bottom: 15px;">
+                            <div class="metric-value">$47K</div>
+                            <div class="metric-label">50% Reduction in Security Incidents</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">$443K</div>
+                            <div class="metric-label">Total Annual Savings</div>
+                        </div>
+                        <div style="text-align: center; margin-top: 30px;">
+                            <h3>ROI: <span class="highlight">106%</span> in Year 1</h3>
+                            <p style="color: #666; margin-top: 10px;">Payback period: 11 months</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 15: Success Metrics & KPIs (Updated) -->
+        <div class="slide">
+            <h1>Success Metrics & KPIs</h1>
+            <div class="slide-content">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">500+</div>
+                        <div class="metric-label">Users Unified</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">80%</div>
+                        <div class="metric-label">Provisioning Time Reduction</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">100%</div>
+                        <div class="metric-label">MFA Coverage</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">99.9%</div>
+                        <div class="metric-label">System Uptime</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">60%</div>
+                        <div class="metric-label">IT Overhead Reduction</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">85%+</div>
+                        <div class="metric-label">User Satisfaction</div>
+                    </div>
+                </div>
+                <div style="margin-top: 40px;">
+                    <div class="two-column">
+                        <div>
+                            <h3>Technical KPIs</h3>
+                            <ul class="bullet-points">
+                                <li><span class="highlight">Authentication Response Time:</span> < 2 seconds</li>
+                                <li><span class="highlight">Failed Login Rate:</span> < 2%</li>
+                                <li><span class="highlight">System Availability:</span> 99.99% uptime</li>
+                                <li><span class="highlight">Integration Success Rate:</span> > 98%</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Business KPIs</h3>
+                            <ul class="bullet-points">
+                                <li><span class="highlight">Help Desk Tickets:</span> 80% reduction</li>
+                                <li><span class="highlight">User Onboarding Time:</span> < 2 hours</li>
+                                <li><span class="highlight">Compliance Audit Score:</span> > 95%</li>
+                                <li><span class="highlight">Security Incident Reduction:</span> 50%</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 16: Next Steps (Updated) -->
+        <!-- Slide 16: Next Steps -->
+        <div class="slide">
+            <h1>Next Steps</h1>
+            <div class="slide-content">
+                <div class="two-column">
+                    <div>
+                        <h3>Immediate Actions</h3>
+                        <ul class="bullet-points">
+                            <li>Review and approve Statement of Work</li>
+                            <li>Execute vendor agreements with Okta</li>
+                            <li>Assign internal project team members</li>
+                            <li>Schedule project kick-off meeting</li>
+                            <li>Begin Phase 1 planning activities</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Decision Points</h3>
+                        <div class="stat-box" style="margin-bottom: 20px;">
+                            <div class="stat-label">Technical Architecture Review</div>
+                        </div>
+                        <div class="stat-box" style="margin-bottom: 20px;">
+                            <div class="stat-label">Budget Approval</div>
+                        </div>
+                        <div class="stat-box" style="margin-bottom: 20px;">
+                            <div class="stat-label">Resource Allocation</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Go/No-Go Decision</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 50px; font-size: 1.5em; color: #0074d4;">
+                    <strong>Questions & Discussion</strong>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" id="downloadBtn" onclick="downloadPresentation()">💾 Download</button>
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+        </div>
+    </div>
+    
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('totalSlides').textContent = totalSlides;
+        
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('slideNumber').textContent = currentSlide + 1;
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+        
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+        
+        function downloadPresentation() {
+            // Get the current HTML content
+            const htmlContent = document.documentElement.outerHTML;
+            
+            // Create a blob with the HTML content
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            
+            // Create a download link
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'Schurz_Communication_Identity_Project_Presentation.html';
+            
+            // Trigger the download
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Clean up the URL object
+            URL.revokeObjectURL(link.href);
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'Home') showSlide(0);
+            if (e.key === 'End') showSlide(totalSlides - 1);
+        });
+        
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
